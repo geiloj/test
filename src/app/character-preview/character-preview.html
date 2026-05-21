@@ -1,0 +1,133 @@
+@if (characterData$ | async; as character) {
+  <div class="profile-container">
+    <!-- Header-Bereich mit Name, Herkunft und Dark Mode Button -->
+    <header class="profile-header">
+      <div class="header-titles">
+        <span class="japanese-title" *ngIf="character?.['ja_kanji']?.text">
+          {{ character?.['ja_kanji']?.text }} （{{ character?.['ja_romaji']?.text }}）
+        </span>
+        <h1>{{ character?.['name'] || 'Unbekannter Charakter' }}</h1>
+      </div>
+
+      <div class="header-actions">
+        <!-- Der neue Theme-Toggle Button -->
+        <button class="theme-toggle" (click)="toggleDarkMode()">
+          {{ isDarkMode() ? '☀️ Light' : '🌙 Dark' }}
+        </button>
+
+        <div class="badge-group">
+          <span class="badge status" *ngIf="character?.['status']?.text">{{ character?.['status']?.text }}</span>
+          <span class="badge species" *ngIf="character?.['species']?.text">{{ character?.['species']?.text }}</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Das Haupt-Grid für die Details -->
+    <main class="info-grid">
+
+      <!-- Sektion: Biografie & Basisdaten -->
+      <section class="info-card">
+        <h2>Biografie</h2>
+        <dl>
+          <div class="info-row" *ngIf="character?.['age']?.text">
+            <dt>Alter</dt>
+            <dd>{{ character?.['age']?.text }}</dd>
+          </div>
+          <div class="info-row" *ngIf="character?.['birthday']?.text">
+            <dt>Geburtstag</dt>
+            <dd>{{ character?.['birthday']?.text }}</dd>
+          </div>
+          <div class="info-row" *ngIf="character?.['birthplace']?.text">
+            <dt>Geburtsort</dt>
+            <dd>{{ character?.['birthplace']?.text }}</dd>
+          </div>
+          <div class="info-row" *ngIf="character?.['residence']?.text">
+            <dt>Wohnort</dt>
+            <dd>{{ character?.['residence']?.text }}</dd>
+          </div>
+          <div class="info-row" *ngIf="character?.['family']?.text">
+            <dt>Familie</dt>
+            <dd>{{ character?.['family']?.text }}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Sektion: Zugehörigkeit & Details -->
+      <section class="info-card">
+        <h2>Details & Profile</h2>
+        <dl>
+          <div class="info-row" *ngIf="character?.['affiliation']?.text">
+            <dt>Zugehörigkeit</dt>
+            <dd>{{ character?.['affiliation']?.text }}</dd>
+          </div>
+          <div class="info-row" *ngIf="character?.['alias']?.text">
+            <dt>Alias</dt>
+            <dd>{{ character?.['alias']?.text }}</dd>
+          </div>
+          <div class="info-row" *ngIf="character?.['intelligence']?.text">
+            <dt>Intelligenz</dt>
+            <dd>{{ character?.['intelligence']?.text }}</dd>
+          </div>
+          <div class="info-row" *ngIf="character?.['height']?.text">
+            <dt>Größe</dt>
+            <dd>{{ character?.['height']?.text }}</dd>
+          </div>
+          <div class="info-row" *ngIf="character?.['colors']?.text">
+            <dt>Farben</dt>
+            <dd>{{ character?.['colors']?.text }}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Sektion: Debüts & Medien -->
+      <section class="info-card wide-card">
+        <h2>Auftritte & Medien</h2>
+        <div class="media-grid">
+          <div class="media-item" *ngIf="character?.['mangadebut']?.text">
+            <span class="media-label">Manga Debüt</span>
+            <span class="media-value">{{ character?.['mangadebut']?.text }}</span>
+          </div>
+          <div class="media-item" *ngIf="character?.['animedebut']?.text">
+            <span class="media-label">Anime Debüt</span>
+            <span class="media-value">{{ character?.['animedebut']?.text }}</span>
+          </div>
+          <div class="media-item" *ngIf="character?.['gamedebut']?.text">
+            <span class="media-label">Game Debüt</span>
+            <span class="media-value">{{ character?.['gamedebut']?.text }}</span>
+          </div>
+          <div class="media-item" *ngIf="character?.['mangafinal']?.text">
+            <span class="media-label">Manga Finale</span>
+            <span class="media-value">{{ character?.['mangafinal']?.text }}</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sektion: Synchronisation -->
+      <section class="info-card" *ngIf="character?.['seiyuu']?.text || character?.['voiceactor']?.text">
+        <h2>Stimmen</h2>
+        <dl>
+          <div class="info-row" *ngIf="character?.['seiyuu']?.text">
+            <dt>Seiyuu (JP)</dt>
+            <dd>{{ character?.['seiyuu']?.text }}</dd>
+          </div>
+          <div class="info-row" *ngIf="character?.['voiceactor']?.text">
+            <dt>Sprecher (EN)</dt>
+            <dd>{{ character?.['voiceactor']?.text }}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- Sektion: Ziele -->
+      <section class="info-card" *ngIf="character?.['goals']?.text">
+        <h2>Ziele & Motivation</h2>
+        <p class="goals-text">{{ character?.['goals']?.text }}</p>
+      </section>
+
+    </main>
+  </div>
+} @else {
+  <div class="loading-state">
+    <div class="spinner"></div>
+    <p>Rufe Charakterprofil ab...</p>
+  </div>
+}
